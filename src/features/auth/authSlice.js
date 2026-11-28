@@ -30,6 +30,22 @@ export const loginPasien = createAsyncThunk('auth/login', async ({ email, passwo
   }
 });
 
+export const loginGooglePasien = createAsyncThunk(
+  'auth/googleLogin',
+  async (idToken, thunkAPI) => {
+    try {
+      const response = await api.post('/pasien-auth/google', { idToken });
+      const { data, token } = response.data;
+
+      session.set(token, data);
+
+      return { user: data, token };
+    } catch (error) {
+      return thunkAPI.rejectWithValue(getError(error));
+    }
+  }
+);
+
 // Dipanggil SEKALI dari RootLayout saat aplikasi dibuka.
 export const bootstrapSession = createAsyncThunk(
   'auth/bootstrap',
@@ -155,6 +171,26 @@ const authSlice = createSlice({
         state.status = 'failed';
         state.error = action.payload;
       })
+
+            // GOOGLE LOGIN
+      .addCase(loginGooglePasien.pending, (state) => {
+        state.status = 'loading';
+        state.error = null;
+      })
+      .addCase(loginGooglePasien.fulfilled, (state, action) => {
+        state.status = 'succeeded';
+        state.user = action.payload.user;
+        state.token = action.payload.token;
+        state.profile = null;
+        state.profileStatus = 'idle';
+        state.initialized = true;
+        state.sessionExpired = false;
+      })
+      .addCase(loginGooglePasien.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.payload;
+      })
+
       // BOOTSTRAP
       .addCase(bootstrapSession.pending, (state) => {
         state.bootstrapping = true;

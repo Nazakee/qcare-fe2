@@ -1,5 +1,5 @@
 /* =====================================================================
-   QCare — design tokens & komponen
+   QCare Ã¢â‚¬â€ design tokens & komponen
    Sumber: file Figma "QCare" (UI/UX). Variabel warna diambil langsung dari
    Figma variables: Primary, Secondary, Neutral, Surface.
    Tipografi: Montserrat (judul) + Google Sans Flex (teks).
@@ -83,7 +83,7 @@ html[data-contrast='high'] .input-card {
   outline: 1.5px solid var(--neutral-500);
 }
 
-/* Ukuran teks (aksesibilitas) — semua ukuran memakai rem */
+/* Ukuran teks (aksesibilitas) Ã¢â‚¬â€ semua ukuran memakai rem */
 html[data-font-scale='normal'] { font-size: 16px; }
 html[data-font-scale='besar'] { font-size: 18px; }
 html[data-font-scale='sangat-besar'] { font-size: 20px; }
@@ -399,7 +399,7 @@ a.service-row:hover { box-shadow: inset 0 0 0 1.5px var(--secondary-500); }
 }
 .input-otp { letter-spacing: 0.5em; font-size: 1.125rem !important; text-align: center; }
 
-/* Select — Figma "Kategori pasien" / "Jenis Kelamin" */
+/* Select Ã¢â‚¬â€ Figma "Kategori pasien" / "Jenis Kelamin" */
 .select { position: relative; }
 .select select {
   appearance: none; -webkit-appearance: none; width: 100%; padding: 0 44px 0 12px;
@@ -531,10 +531,21 @@ a.service-row:hover { box-shadow: inset 0 0 0 1.5px var(--secondary-500); }
 .auth-alt { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 6px; }
 .auth-alt-label { color: var(--auth-muted); font-size: 0.625rem; }
 .btn-google {
-  width: 100%; height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  background: #fff; border: 1px solid var(--auth-border); border-radius: 8px; color: var(--auth-text); font-size: 0.625rem; font-weight: 500;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
-.btn-google:hover { background: var(--neutral-100); }
+.btn-google > div {
+  max-width: 100%;
+}
+.btn-google iframe {
+  max-width: 100%;
+}
 .btn-google-mark { font-weight: 700; font-size: 0.8125rem; }
 .privacy-note { background: var(--privacy-bg); color: var(--privacy-text); border-radius: var(--radius-card); padding: 14px; line-height: 1.45; font-size: 0.75rem; margin: 0 -19px; }
 .privacy-title { font-weight: 600; font-size: 0.8125rem; margin-bottom: 5px; }

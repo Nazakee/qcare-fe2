@@ -1,10 +1,11 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
+import { GoogleLogin } from '@react-oauth/google';
 import { showToast } from '../features/ui/uiSlice';
+import { loginGooglePasien } from '../features/auth/authSlice';
 import logoQCare from '../assets/logo-qcare.png';
 
-// Kerangka layar Login & Registrasi sesuai Figma:
-// logo + tagline, form, tombol utama, "atau masuk dengan", tautan bawah.
+// Kerangka layar Login & Registrasi.
 export default function AuthLayout({ tagline, children, footer }) {
   return (
     <div className="auth-page">
@@ -32,20 +33,52 @@ export function AuthSwitch({ text, linkText, to, state }) {
   );
 }
 
-// Backend QCare belum menyediakan OAuth Google, jadi tombol tetap
-// ditampilkan sesuai desain namun memberi informasi saat ditekan.
 export function GoogleAlternative() {
   const dispatch = useDispatch();
-  return (
-    <div className="auth-alt">
-      <p className="auth-alt-label">atau masuk dengan</p>
-      <button
-        type="button"
-        className="btn-google"
-        onClick={() => dispatch(showToast('Masuk dengan Google belum tersedia. Gunakan email & kata sandi.', 'info'))}
-      >
-        <span className="btn-google-mark">G</span> Lanjutkan dengan Google
-      </button>
-    </div>
-  );
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    if (!credentialResponse.credential) {
+      dispatch(showToast('Google tidak memberikan ID Token.', 'error'));
+      return;
+    }
+
+    try {
+      const { user } = await dispatch(
+        loginGooglePasien(credentialResponse.credential)
+      ).unwrap();
+
+      dispatch(showToast(`Selamat datang, ${user.nama_pasien}!`));
+      const from = location.state?.from?.pathname || '/';
+      navigate(from, { replace: true });
+    } catch (error) {
+      dispatch(
+        showToast(
+          error?.message || 'Login dengan Google gagal. Silakan coba lagi.',
+          'error'
+        )
+      );
+    }
+  };
+
+    return (
+      <div className="auth-alt">
+        <p className="auth-alt-label">atau masuk dengan</p>
+        <div className="btn-google">
+          <GoogleLogin
+            onSuccess={handleGoogleSuccess}
+            onError={() => {
+              dispatch(showToast('Proses autentikasi Google gagal.', 'error'));
+            }}
+            text="continue_with"
+            shape="rectangular"
+            size="large"
+            width="340"
+            theme="outline"
+            useOneTap={false}
+          />
+        </div>
+      </div>
+    );
 }
