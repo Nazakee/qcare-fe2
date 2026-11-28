@@ -3,6 +3,8 @@
 
 export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
-// Selama backend belum disambungkan, request dilayani oleh mock adapter
-// yang meniru endpoint & format respons backend QCare.
+// Selama backend belum disambungkan, request dilayani oleh mock adapter.
 export const USE_MOCK = String(import.meta.env.VITE_USE_MOCK ?? 'true') !== 'false';
+
+// Google OAuth Client ID (bukan Client Secret).
+export const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';

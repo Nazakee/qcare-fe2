@@ -2,16 +2,18 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { RouterProvider } from 'react-router-dom';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 
 import { store } from './app/store';
 import { router } from './router';
+import { GOOGLE_CLIENT_ID } from './config/env';
 import { setUnauthorizedHandler } from './services/api';
 import { sessionExpired } from './features/auth/authSlice';
 import { setAdminUnauthorizedHandler } from './admin/api';
 import { adminSessionExpired } from './admin/store/adminAuthSlice';
 import './index.css';
 
-// Token kedaluwarsa / tidak valid -> keluar otomatis & arahkan ke /masuk.
+// Token pasien kedaluwarsa / tidak valid -> keluar otomatis.
 setUnauthorizedHandler(() => {
   if (store.getState().auth.user) {
     store.dispatch(sessionExpired());
@@ -29,8 +31,10 @@ setAdminUnauthorizedHandler(() => {
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <Provider store={store}>
-      <RouterProvider router={router} />
-    </Provider>
+    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+      <Provider store={store}>
+        <RouterProvider router={router} />
+      </Provider>
+    </GoogleOAuthProvider>
   </React.StrictMode>
 );

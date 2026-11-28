@@ -33,7 +33,7 @@ export const setUnauthorizedHandler = (fn) => {
   onUnauthorized = fn;
 };
 
-const AUTH_ENDPOINTS = ['/pasien-auth/login', '/pasien-auth/register', '/password-reset'];
+const AUTH_ENDPOINTS = ['/pasien-auth/login', '/pasien-auth/google', '/pasien-auth/register', '/password-reset'];
 
 api.interceptors.response.use(
   (response) => response,
